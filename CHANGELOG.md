@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased] - ReleaseDate
 
+## [1.7.5] - 2026-12-08
+
 ### ⚙️ Changed
 
 - 在 fp run -S 时同时指定 outsourcing server。
@@ -386,7 +388,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 <!-- next-url -->
 
-[Unreleased]: https://github.com/LviatYi/vertical-fire-platform/compare/v1.7.4...HEAD
+[Unreleased]: https://github.com/LviatYi/vertical-fire-platform/compare/v1.7.5...HEAD
+
+[1.7.5]: https://github.com/LviatYi/vertical-fire-platform/compare/v1.7.4...v1.7.5
 
 [1.7.4]: https://github.com/LviatYi/vertical-fire-platform/compare/v1.7.3...v1.7.4
 
