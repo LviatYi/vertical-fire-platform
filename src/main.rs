@@ -330,6 +330,7 @@ async fn main_cli(app_state: &mut AppState, command: Commands) -> Result<(), Vfp
             force,
             server,
         } => {
+            // fp run
             cli_do_run(
                 app_state,
                 job_name,

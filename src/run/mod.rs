@@ -112,14 +112,32 @@ pub fn set_server(
 ) -> Result<(), String> {
     let work_path = home_path.join(format!("{}{}", package_name, index));
     let user_ini_path = work_path.join(mending_file_path);
+    let (hostname, port) = server_str
+        .rsplit_once(':')
+        .filter(|(_, port)| !port.starts_with("//"))
+        .unwrap_or((server_str, "8080"));
+    let hostname = match hostname {
+        "" | "local" | "localhost" => None,
+        hostname => Some(hostname),
+    };
+    let (port, otsc_port) = (port.parse::<i32>().unwrap_or(8080), 8088);
 
     let mut config = Ini::new_cs();
     if config.load(&user_ini_path).is_ok() {
         config.set_default_section("NO_TREAT_default_AS_DEFAULT");
-        if server_str.is_empty() || server_str.eq("localhost") || server_str.eq("local") {
-            config.remove_key("default", "hostName");
-        } else {
-            config.set("default", "hostName", Some(server_str.to_string()));
+        match hostname {
+            Some(hostname) => {
+                config.set("default", "hostName", Some(format!("{hostname}:{port}")));
+                config.set(
+                    "default",
+                    "outsourcing_host_name",
+                    Some(format!("{hostname}:{otsc_port}")),
+                );
+            }
+            None => {
+                config.remove_key("default", "hostName");
+                config.remove_key("default", "outsourcing_host_name");
+            }
         }
 
         config
@@ -132,8 +150,59 @@ pub fn set_server(
 
 #[cfg(test)]
 mod tests {
-    use crate::run::check_running;
+    use crate::run::{check_running, set_server};
+    use configparser::ini::Ini;
+    use std::fs;
     use std::path::PathBuf;
+
+    #[test]
+    fn test_set_server_preserves_hostname_and_replaces_ports() {
+        let home = tempfile::tempdir().unwrap();
+        let work_path = home.path().join("package0");
+        fs::create_dir(&work_path).unwrap();
+        let ini_path = work_path.join("user.ini");
+
+        for (server, expected_host, expected_outsourcing) in [
+            (
+                "http://example.com:9000",
+                Some("http://example.com:9000"),
+                Some("http://example.com:8088"),
+            ),
+            (
+                "example.com",
+                Some("example.com:8080"),
+                Some("example.com:8088"),
+            ),
+            (
+                "example.com:invalid",
+                Some("example.com:8080"),
+                Some("example.com:8088"),
+            ),
+            ("local", None, None),
+            ("localhost:9000", None, None),
+            ("", None, None),
+        ] {
+            fs::write(
+                &ini_path,
+                "[default]\nhostName=old:8080\noutsourcing_host_name=old:8088\n",
+            )
+            .unwrap();
+            set_server(home.path(), "package", 0, "user.ini", server).unwrap();
+
+            let mut config = Ini::new_cs();
+            config.load(&ini_path).unwrap();
+            assert_eq!(
+                config.get("default", "hostName").as_deref(),
+                expected_host,
+                "{server}"
+            );
+            assert_eq!(
+                config.get("default", "outsourcing_host_name").as_deref(),
+                expected_outsourcing,
+                "{server}"
+            );
+        }
+    }
 
     #[test]
     fn test_check_running() {
