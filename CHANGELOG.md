@@ -9,6 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased] - ReleaseDate
 
+### ⚙️ Changed
+
+- 在 fp run -S 时同时指定 outsourcing server。
+
 ## [1.7.4] - 2026-08-13
 
 ### 🐛 Fixed
