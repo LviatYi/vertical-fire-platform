@@ -9,6 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased] - ReleaseDate
 
+### ⚙️ Changed
+
+- 调整 CL 的自动拉取重试间隔 1s --> 3s。
+
 ## [1.7.5] - 2026-12-08
 
 ### ⚙️ Changed

@@ -22,10 +22,10 @@ use crate::interact::*;
 use crate::jenkins::build::{query_job_config_json, query_job_config_xml, request_build};
 use crate::jenkins::jenkins_model::shelves::Shelves;
 use crate::jenkins::jenkins_url_factor::JenkinsUrlFactor;
-use crate::jenkins::query::{query_builds_in_job, query_run_info, VfpJenkinsClient};
+use crate::jenkins::query::{VfpJenkinsClient, query_builds_in_job, query_run_info};
 use crate::jenkins::util::get_jenkins_workflow_run_url;
-use crate::pretty_log::{colored_println, ThemeColor};
-use crate::run::{kill_by_pid, run_instance, RunStatus};
+use crate::pretty_log::{ThemeColor, colored_println};
+use crate::run::{RunStatus, kill_by_pid, run_instance};
 use crate::update::{do_self_update_with_log, fetch_and_try_auto_update};
 use crate::vfp_error::VfpFrontError;
 use clap::{Parser, Subcommand};
@@ -654,7 +654,7 @@ async fn main_cli(app_state: &mut AppState, command: Commands) -> Result<(), Vfp
                     );
 
                     trial_count -= 1;
-                    tokio::time::sleep(Duration::from_secs_f32(1.0)).await;
+                    tokio::time::sleep(Duration::from_secs_f32(3.0)).await;
                 }
             }
 
