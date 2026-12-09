@@ -152,7 +152,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [1.6.0] - 2025-08-05
 
-**[重大更新]** 此次更新旨在优化分支切换体验！
+**\[重大更新\]** 此次更新旨在优化分支切换体验！
 
 ### 🚀 Added
 
